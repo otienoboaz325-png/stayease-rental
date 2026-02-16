@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayEase Rentals</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:#f4f4f4;
+    scroll-behavior: smooth;
+}
+header{
+    background:#FF5A5F;
+    color:white;
+    padding:15px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+header nav a{
+    color:white;
+    margin-left:20px;
+    text-decoration:none;
+    font-weight:bold;
+}
+header nav a:hover{ text-decoration:underline; }
+
+.hero{
+    background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+    url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae');
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:100px 20px;
+}
+.hero h1{font-size:45px;}
+.hero p{font-size:20px;}
+
+.section{padding:50px 30px; text-align:center;}
+.listings{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+.room-card{
+    background:#FF5A5F;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+    cursor:pointer;
+    text-align:center;
+    transition: transform 0.2s;
+}
+.room-card:hover{ transform: scale(1.05);}
+.form-section{
+    background:white;
+    max-width:700px;
+    margin:40px auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+input, select, textarea{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:5px;
+    border:1px solid #ccc;
+}
+button.submit{
+    width:100%;
+    padding:12px;
+    background:#FF5A5F;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+button.submit:hover{ background:#e0484d; }
+.hidden{ display:none; }
+
+/* Customer Reviews Section */
+.review-card{
+    background:white;
+    padding:20px;
+    margin:15px;
+    border-radius:8px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    text-align:left;
+}
+.review-card h4{margin-bottom:5px; color:#FF5A5F;}
+.review-card p{margin:0;}
+.reviews-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+    margin-top:20px;
+}
+
+footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🏠 StayEase Rentals</h2>
+<nav>
+<a href="#home">Home</a>
+<a href="#rooms">Rooms</a>
+<a href="#booking">Booking</a>
+<a href="#grievance">Grievance</a>
+<a href="#reviews">Customer Reviews</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="home" class="hero">
+<h1>Book Premium Rooms Across Kenya</h1>
+<p>Affordable • Comfortable • Secure</p>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms" class="section">
+<h2>Available Rooms by Location</h2>
+
+<h3>Nairobi</h3>
+<div id="nairobiRooms" class="listings"></div>
+
+<h3>Mombasa</h3>
+<div id="mombasaRooms" class="listings"></div>
+
+<h3>Kisumu</h3>
+<div id="kisumuRooms" class="listings"></div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="form-section">
+<h2>Room Booking & Payment</h2>
+
+<form onsubmit="return submitBooking();">
+
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email Address" required>
+<input type="tel" placeholder="Phone Number" required>
+
+<h3>Select Location</h3>
+<select id="location" onchange="updateRooms()" required>
+<option value="">Select Location</option>
+<option value="nairobi">Nairobi</option>
+<option value="mombasa">Mombasa</option>
+<option value="kisumu">Kisumu</option>
+</select>
+
+<h3>Room Category</h3>
+<select required>
+<option>Standard</option>
+<option>Deluxe</option>
+<option>Executive</option>
+<option>Presidential</option>
+</select>
+
+<h3>Select Room</h3>
+<select id="roomOptions" required>
+<option>Select location first</option>
+</select>
+
+<input type="number" placeholder="Amount (Ksh)" required>
+
+<h3>Mode of Payment</h3>
+<select id="paymentMethod" onchange="showPayment()" required>
+<option value="">Select Payment Method</option>
+<option value="till">Lipa na M-Pesa (Till Number)</option>
+<option value="pochi">Pochi La Biashara</option>
+</select>
+
+<div id="tillSection" class="hidden">
+<input type="text" placeholder="Enter Till Number">
+<label>Enter M-Pesa PIN:</label>
+<input type="password" maxlength="4" placeholder="****">
+<p style="color:red;font-size:13px;">
+⚠ Academic simulation only. Real PIN should never be entered on websites.
+</p>
+</div>
+
+<div id="pochiSection" class="hidden">
+<input type="text" placeholder="Enter M-Pesa Number">
+<label>Enter M-Pesa PIN:</label>
+<input type="password" maxlength="4" placeholder="****">
+<p style="color:red;font-size:13px;">
+⚠ Academic simulation only. Real PIN should never be entered on websites.
+</p>
+</div>
+
+<button type="submit" class="submit">Complete Booking</button>
+</form>
+</section>
+
+<!-- GRIEVANCE -->
+<section id="grievance" class="form-section">
+<h2>Customer Grievance / Feedback</h2>
+<form onsubmit="alert('Grievance Submitted Successfully'); return false;">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<textarea rows="4" placeholder="Write your complaint here..." required></textarea>
+<button type="submit" class="submit">Submit</button>
+</form>
+</section>
+
+<!-- CUSTOMER REVIEWS -->
+<section id="reviews" class="section">
+<h2>Customer Reviews</h2>
+<div class="reviews-container" id="reviewsContainer">
+<!-- Reviews will populate here -->
+</div>
+</section>
+
+<footer>
+<p>© 2026 StayEase Rentals Ltd</p>
+<p>Email: info@stayeaserentals.com | Tel: +254 700 123456</p>
+</footer>
+
+<script>
+// Rooms data
+const rooms = {
+nairobi: ["Safari Heights Suite","Ngong Skyline Room","Westlands Comfort Room","Kilimani Executive Suite","Karen Garden Villa","UpperHill Business Room","Riverside Deluxe Suite","Parklands Premium Room","Lavington Luxury Suite","CBD Express Room"],
+mombasa: ["Ocean Breeze Suite","Diani Paradise Room","Nyali Beach Executive","Bamburi Comfort Suite","Shanzu Deluxe Room","Watamu Pearl Suite","Malindi Royal Room","Likoni View Room","Coastal Sunset Suite","Coral Reef Executive"],
+kisumu: ["Lake Victoria View Suite","Milimani Comfort Room","Riat Executive Suite","Kondele Deluxe Room","Nyamasaria Classic Room","Obunga Premium Suite","Kisian Garden Room","Mamboleo Business Suite","Dunga Lakeside Room","CBD City View Suite"]
+};
+
+// Populate room cards
+function populateRoomCards() {
+    for (let loc in rooms) {
+        let container = document.getElementById(loc + "Rooms");
+        rooms[loc].forEach(room => {
+            let card = document.createElement("div");
+            card.className = "room-card";
+            card.innerText = room;
+            card.onclick = function() {
+                document.getElementById("location").value = loc;
+                updateRooms();
+                document.getElementById("roomOptions").value = room;
+                document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+            };
+            container.appendChild(card);
+        });
+    }
+}
+populateRoomCards();
+
+function updateRooms(){
+    let location=document.getElementById("location").value;
+    let roomSelect=document.getElementById("roomOptions");
+    roomSelect.innerHTML="";
+    if(location && rooms[location]){
+        rooms[location].forEach(function(room){
+            let option=document.createElement("option");
+            option.text=room;
+            roomSelect.add(option);
+        });
+    } else {
+        let option=document.createElement("option");
+        option.text="Select location first";
+        roomSelect.add(option);
+    }
+}
+
+function showPayment(){
+    let method=document.getElementById("paymentMethod").value;
+    document.getElementById("tillSection").classList.add("hidden");
+    document.getElementById("pochiSection").classList.add("hidden");
+    if(method==="till"){document.getElementById("tillSection").classList.remove("hidden");}
+    if(method==="pochi"){document.getElementById("pochiSection").classList.remove("hidden");}
+}
+
+function submitBooking(){
+    alert("Booking Submitted Successfully! Payment Simulation Complete.");
+    return false;
+}
+
+// Sample Customer Reviews
+const reviews = [
+    {name:"Alice M.", review:"Amazing stay in Nairobi! Highly recommended."},
+    {name:"David K.", review:"Mombasa rooms were clean and comfortable."},
+    {name:"Grace N.", review:"Excellent customer service and smooth booking."},
+    {name:"James O.", review:"Loved the Kisumu lake view suites!"},
+    {name:"Rachel T.", review:"Affordable and luxurious rooms. Will come back!"}
+];
+
+function populateReviews(){
+    const container = document.getElementById("reviewsContainer");
+    reviews.forEach(r=>{
+        const div = document.createElement("div");
+        div.className="review-card";
+        div.innerHTML=`<h4>${r.name}</h4><p>${r.review}</p>`;
+        container.appendChild(div);
+    });
+}
+
+populateReviews();
+</script>
+
+</body>
+</html>
